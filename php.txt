@@ -1,0 +1,576 @@
+Class 1   ***************
+
+<?php
+
+  echo "I love ad-play  <br>";
+  echo "alif hossain talha";
+
+  // single line comment
+  /*
+    multi line comment
+  */
+?>
+
+
+class 2 ***************
+
+
+
+  <!-- Variable and datatyoes -->
+
+
+<?php
+
+    $name= "Talha";
+    $food = "pizza";
+
+    $age= 25;
+    $quantity = 2;
+
+    $price = 4.99;
+
+    $employee = true;
+    $online = false;
+
+
+    $total =null;
+
+    //echo $name;
+    // echo "Hello $name <br>";
+    // echo "You are $age years old <br>";
+
+    // echo "Your pizza price is \$$price <br>";
+
+
+    //if true then show  1 if false then show 0 or nothing`
+    // echo "Are you an employee? $employee <br>";
+    // echo "Are you online? $online";
+
+
+    echo "You have order $quantity $food(s) <br>";
+    $total=$quantity * $price;
+    echo "The total price is \$$total <br>";
+
+
+?>  
+
+
+
+
+
+class 3  ***********************
+
+<?php  
+  // Arithmetic Operations
+
+
+//   $a = 10;
+//   $b = 5;
+//   echo $a + $b;
+//   echo "<br>";
+//   echo $a - $b;
+//   echo "<br>";
+//   echo $a * $b;
+//   echo "<br>";
+//   echo $a / $b;
+//   echo "<br>";
+//   echo $a % $b;
+//   echo "<br>";
+//   echo $a ** $b;
+
+
+// Increment/Decrement Operators
+  $a = 10;
+  echo ++$a;
+  echo "<br>";
+  echo --$a;
+  echo "<br>";
+  echo $a++;
+  echo "<br>";
+  echo $a--;
+
+?>
+
+
+
+
+Class 4   *********************
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <form action="index.php" method="post">
+        <label>username:</label> <br>
+        <input type="text" name="username"> <br>
+        <label>password:</label> <br>
+        <input type="password" name="password"> <br>    
+        <input type="submit" value="Log in">
+    </form>
+
+</body>
+</html>
+
+<?php
+
+    //when use GET method  then it show the value in URL , it is no secure 
+
+    // echo "{$_GET["username"]} <br>";
+    // //echo $_GET["username"] . "<br>"; 
+    // echo $_GET["password"];
+
+
+    //echo "{$_POST["username"]} <br>";
+    echo $_POST["username"] . "<br>"; 
+    echo $_POST["password"];
+
+
+?>
+
+
+*****
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <form action="index.php" method="post">
+        <label>quantity: </label> <br>
+        <input type="text" name="quantity"> <br>
+        <input type="submit" name="total">
+
+    </form>
+
+
+</body>
+</html>
+
+<?php
+    $item = "pizza";
+    $price = 10;
+    $quantity = $_POST["quantity"];
+    $total = $price * $quantity;
+
+    echo "You have ordered $quantity $item(s)  <br>";
+    echo "total: \$$total";
+
+
+
+?>
+
+
+
+
+class 5  *****************************   Math Functions
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <form action="index.php" method="POST">
+        <label>x:</label>
+        <input type="text" name="x">
+        <br>
+        <label>y:</label>
+        <input type="text" name="y">  <br>
+        <input type="submit" value="total">
+    </form >
+
+</body>
+</html>
+
+<?php
+
+    $x = $_POST['x'];
+    $y = $_POST['y'];
+    $total =null;
+
+    //$total = abs($x);
+    // $total = round($x );
+    // $total = ceil($x);
+    // $total = floor($x);
+    // $total = sqrt($x);
+    // $total = pow($x, 2);
+    // $total = min($x, 10);
+    // $total = max($x, $y);
+    // $total = sin($x);
+    // $total = cos($x);
+    // $total = tan($x);
+    $total = rand(1,5);
+
+
+    echo $total;
+
+?>
+
+
+***********
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <form action="index.php" method="post">
+        <label>radius:</label>
+        <input type="text" name="radius"> <br>
+        <input type="submit" value="submit">
+    </form>
+
+</body>
+</html>
+
+
+<?php
+
+    $radius = $_POST["radius"];
+    $circumference = null;
+    $area = null;
+
+    $circumference= 2 * pi() * $radius;
+    $area= pi() * $radius * $radius;
+
+    $area= round($area, 2);
+    $circumference= round($circumference, 2);
+    echo "circumference of circle is: " . $circumference;
+    echo "<br>";
+    echo "area of circle is: " . $area;
+
+?>
+
+
+
+class 6  ***********************  if statements
+
+<?php
+
+    $age= -1;
+
+    if($age >= 18){
+        echo "You are an adult";
+    }
+    elseif($age == 0){
+        echo "You are a baby";
+    }
+    else{
+        echo "You are not an adult";
+    }
+
+
+?>
+
+
+**********
+<?php
+
+    $adult = true;
+
+    if ($adult) {
+        echo "You are an adult";
+    } else {
+        echo "You are not an adult";
+    }
+
+
+?>
+
+
+
+Classn 7  ************* Logical Operator
+
+<!-- Logical operator = combine conditional statement combine
+ if (condition1 || condition2)
+
+ && = true if both conditions are true
+ || = true if at least one condition is true
+ ! = true if condition is false -->
+
+
+ <?php
+
+    $temp= 10;
+    if($temp >= 0 && $temp <= 30){
+        echo "The temperature is good today";
+    }
+    else{
+        echo "The temperature is bad today";
+    }
+
+ ?>
+
+
+********
+
+ <?php
+     $age= 18;
+     $citizenship= true;
+
+     if($age >= 18 && $citizenship == true){
+         echo "You can vote";
+     }  
+     else{
+         echo "You cannot vote";
+     }
+
+
+ ?>
+
+
+Class 8  ********************** Switch Operator
+
+<!-- switch = replacement to using many elseif statements more efficient, efficient
+         and less code to write -->
+
+
+<?php
+
+    $grade = "A";
+
+    switch ($grade) {
+        case "A":
+            echo "Excellent";
+            break;    
+        case "B":
+            echo "Good";
+            break;
+        case "C":
+            echo "Average";
+            break;
+        case "D":
+            echo "Bad";
+            break;
+        case "F":
+            echo "Fail";
+        default:
+            echo "$grade is not a valid grade";
+    }
+
+?>
+
+
+
+
+
+Class 9 *********************** For Loop 
+
+<?php
+ 
+    for($i = 1; $i <= 10; $i++){
+        echo "Alif Hossain Talha  <br>";
+    }
+
+
+?>
+
+
+*******
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <form action="index.php" method="POST">
+        <label>Enter a number to count to : </label>
+        <input type="text" name="counter">
+        <input type="submit" name="start">
+    </form>
+
+</body>
+</html>
+
+<?php
+
+    $counter = $_POST["counter"];
+
+    for ($i = 1; $i <= $counter; $i++) {
+        echo $i . "<br>";
+    }
+
+?>
+
+
+
+Class 10 ********************  While Loop
+
+<?php
+  
+  $counter=0;
+  while($counter<10){
+    echo $counter . "<br>";
+    $counter++;
+  }
+
+?>
+
+
+Class 11   *****************Array
+
+
+<?php
+
+    $foods= array("apple","banana","orange");
+
+    // echo $foods[1];
+
+    // echo "<br>";
+
+    // echo count($foods);
+
+    // echo "<br>";
+    // array_push($foods,"mango");
+    // array_pop($foods);
+    // array_shift($foods);
+    $rev=array_reverse($foods);
+
+    foreach($rev as $food){
+        echo $food;
+        echo "<br>";
+    }
+
+    // foreach($foods as $food){
+    //     echo $food;
+    //     echo "<br>";
+    // }
+
+
+?> 
+
+
+
+Class 12   **************** Associative Array 
+
+
+<!-- associative array = An array made of key => value pairs
+
+id => username
+item => price
+
+ -->
+
+
+<?php 
+
+    $capitals = array(
+        "USA" => "Washington D.C",
+        "Japan" => "Kyoto",
+        "Bangladesh" => "Dhaka"
+    );
+
+    // $capitals["India"] = "New Delhi";
+    // array_push($capitals, "Pakistan");
+
+    // foreach($capitals as $key => $value){
+    //     echo $key . " => " . $value . "<br>";
+
+    // }
+
+    $values = array_values($capitals);
+
+    foreach($values as $value){
+        echo $value . "<br>";
+    }
+
+?>
+
+****************
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="index.php" method="post">
+        <label>Enter the country name : </label>
+        <input type="text" name="country">
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
+
+
+<?php 
+
+    $capitals = array(
+        "USA" => "Washington D.C",
+        "Japan" => "Kyoto",
+        "Bangladesh" => "Dhaka"
+    );
+
+    $capital = $capitals[$_POST["country"]];
+
+    echo $capital;
+
+?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
