@@ -534,6 +534,486 @@ item => price
 
 
 
+Class 13   ***************  isset() and isempty()  function 
+
+
+
+<!-- isset() = Returns true if the variable is set and is not null.
+empty() = Returns true if the variable is not set or is empty, false, null. -->
+
+
+<?php
+
+$username = "Alif Hossain Talha";
+
+if (isset($username)) {
+    echo $username;
+} else {
+    echo "Username is not set";
+}   
+
+?>
+
+
+
+*******
+
+
+<?php
+ 
+  $username = "";
+
+  if(empty($username)){
+    echo "username is empty";
+  } else {
+    echo "username is not empty";
+  }
+  
+
+?>
+
+
+*********
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="index.php" method="post">
+        <label>username: </label>
+        <input type="text" name="username"><br>
+        <label>password: </label>
+        <input type="password" name="password"><br>
+        <input type="submit" name="login" value="Login">
+    </form>    
+
+</body>
+</html>
+
+<?php
+
+    if(isset($_POST['login'])){
+        $username = $_POST['username'];
+        $password = $_POST['password'];
+
+        if(empty($username)){
+            echo "Username is required";
+        }
+        elseif(empty($password)){
+            echo "Password is required";
+        }
+        else{
+            echo "Hello, $username <br>";
+            echo "Your password is: $password";
+        }
+
+    }
+
+?>
+
+
+
+
+Class 14  *****************Radio Buttons
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="index.php" method="post">
+        <input type="radio" name="credit_card" value="visa">
+         Visa <br> 
+         <input type="radio" name="credit_card" value="Master Card">
+         Master Card <br> 
+         <input type="radio" name="credit_card" value="Debit Card">
+         Debit Card <br> 
+         <input type="submit" name="submit" value="Submit">
+    </form>    
+
+</body>
+</html>
+
+
+<?php
+    if (isset($_POST['submit'])) {
+       if (isset($_POST['credit_card'])) {
+        $credit_card = $_POST['credit_card'];
+        echo $credit_card;
+       }
+       else {
+        echo "No credit card selected";
+       }
+    }   
+
+
+?>
+
+
+
+Class 15 ************************** Checkbox 
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <form action="index.php" method="POST">
+        <input type="checkbox" name="pizza" value="Pizza">
+        Pizza <br>
+        <input type="checkbox" name="pasta" value="Pasta">
+        Pasta <br>
+        <input type="checkbox" name="salad" value="Salad">
+        Salad <br>
+        <input type="checkbox" name="soup" value="Soup">
+        Soup <br>
+        <input type="submit" value="submit">
+
+    </form>
+
+</body>
+</html>
+
+<?php
+
+    if (isset($_POST["submit"])) {
+
+        if (isset($_POST["pizza"])) {
+            echo "Pizza <br>";
+        }
+        if (isset($_POST["pasta"])) {
+            echo "Pasta <br>";
+        }    
+        if (isset($_POST["salad"])) {
+            echo "Salad <br>";
+        }
+        if (isset($_POST["soup"])) {
+            echo "Soup <br>";
+        }
+    }   
+
+?>
+
+
+
+Class 16  ******************** Functions
+
+
+<?php
+    function happy_birthday(){
+        echo "Happy Birthday <br>";
+        echo "Happy Birthday <br>";
+        echo "Happy Birthday <br>";
+        echo "Happy Birthday <br> <br>";
+    }   
+
+    happy_birthday();
+    happy_birthday();
+
+?>
+
+
+***********
+
+<?php
+    function happy_birthday($name ,$fname){
+        echo "Happy Birthday $name<br>";
+        echo "Happy Birthday <br>";
+        echo "Happy Birthday $fname<br>";
+        echo "Happy Birthday <br> <br>";
+    }   
+
+    happy_birthday("Talha", "Ahmed");
+    
+
+?>
+
+
+
+
+
+Class 17  ********************String Function
+
+
+<?php
+
+    $username="alif talha";
+
+    // $username = strtolower($username);
+    // $username = strtoupper($username);
+    // $username = trim($username);
+    //$username = str_pad($username, 15, "0");
+    //$username = str_repeat($username, 3);
+    //$username = strrev($username);
+    //$username = str_shuffle($username);
+    //$equals = strcmp($username, "alif  talha");
+    $count = strlen($username);
+
+
+    echo $count;
+    
+
+?>
+
+
+
+Class 18  ******************    Validate data
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="index.php" method="post">
+        username: <br>
+        <input type="text" name="username"><br>
+        <input type="submit" name="login" value="login"><br>
+
+    </form>
+    
+</body>
+</html>
+
+
+<?php
+    if(isset($_POST['login'])){
+        $username = $_POST['username'];
+        echo $username; 
+    }
+
+?>
+
+
+
+*************
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="index.php" method="post">
+        username: <br>
+        <input type="text" name="username"><br>
+        <input type="submit" name="login" value="login"><br>
+
+    </form>
+    
+</body>
+</html>
+
+
+<?php
+    if(isset($_POST['login'])){
+        $username = filter_input(INPUT_POST, 'username', 
+                FILTER_SANITIZE_SPECIAL_CHARS);
+        echo $username; 
+    }
+
+?>
+
+
+************
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="index.php" method="post">
+        username: <br>
+        <input type="text" name="username"><br>
+        <input type="submit" name="login" value="login"><br>
+
+    </form>
+    
+</body>
+</html>
+
+
+<?php
+    if(isset($_POST['login'])){
+        $username = filter_input(INPUT_POST, 'username', 
+                FILTER_SANITIZE_SPECIAL_CHARS);
+
+        if(empty($username)){
+            echo "username is empty";
+        }
+        else{
+            echo "username is $username";
+        }
+    }
+
+?>
+
+
+
+
+
+Class 19 ************* ************** _SESSION 
+
+index.php  ********* 
+
+ <?php
+
+    session_start();
+
+ ?>
+
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+    This is the login page <br>
+    <a href="home.php">Go to Home page</a> <br>
+ </body>
+ </html>
+
+ <?php
+
+    $_SESSION['username'] = "admin";
+    $_SESSION['password'] = "admin123";
+
+    echo $_SESSION['username'] . "<br>";
+    echo $_SESSION['password'] . "<br>";
+ ?>
+
+
+home.php ******
+
+
+<?php
+
+session_start();
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+</head>
+<body>
+This is the home page <br>
+<a href="index.php">Go to Index page</a><br>
+</body>
+</html>
+
+<?php
+echo $_SESSION['username'] . "<br>";
+echo $_SESSION['password'] . "<br>";
+?>
+
+
+
+*************************
+
+ <?php
+
+    session_start();
+
+ ?>
+
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+     <form action="index.php" method="post">
+           username: <br>
+           <input type="text" name="username"><br>
+           password: <br>
+           <input type="password" name="password"><br>
+           <input type="submit" name="login" value="login">
+     </form>
+ </body>
+ </html>
+
+ <?php
+    if (isset($_POST['login'])) {
+        
+        if (!empty($_POST['username']) && !empty($_POST['password'])) {
+            $_SESSION['username'] = $_POST['username'];
+            $_SESSION['password'] = $_POST['password'];
+
+            echo $_SESSION['username'] . "<br>";
+            echo $_SESSION['password'] . "<br>";
+        }
+        else {
+            echo "Please enter username and password";
+
+        }
+    }   
+
+ ?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
