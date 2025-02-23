@@ -981,65 +981,312 @@ echo $_SESSION['password'] . "<br>";
 
 
 
+***************just add header that relocation to home page 
+
+ <?php
+
+    session_start();
+
+ ?>
+
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+     <form action="index.php" method="post">
+           username: <br>
+           <input type="text" name="username"><br>
+           password: <br>
+           <input type="password" name="password"><br>
+           <input type="submit" name="login" value="login">
+     </form>
+ </body>
+ </html>
+
+ <?php
+    if (isset($_POST['login'])) {
+        
+        if (!empty($_POST['username']) && !empty($_POST['password'])) {
+            $_SESSION['username'] = $_POST['username'];
+            $_SESSION['password'] = $_POST['password'];
+
+            header("Location: home.php");
+        }
+        else {
+            echo "Please enter username and password";
+
+        }
+    }   
+
+ ?>
+
+********* home.php
+
+
+<?php
+
+session_start();
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+</head>
+<body>
+This is the home page <br>
+   <form action="home.php" me`thod="post">
+    <input type="submit" name="logout" value="logout">
+
+   </form>
+</body>
+</html>
+
+<?php
+    echo $_SESSION['username'] . "<br>";
+    echo $_SESSION['password'] . "<br>";
+
+    if (isset($_POST["logout"])) {
+        session_destroy();
+        header("Location: index.php");
+    }   
+?>
+
+
+
+
+Class 20  ***********************  $_SERVER  that change or access the file path 'PHP_SELF' 
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <form action="<?php echo $_SERVER['PHP_SELF']; ?>" method="post">
+         username: <br>
+         <input type="text" name="username" placeholder="username"><br>
+         <input type="submit">
+
+    </form>
+</body>
+</html>
+
+
+
+
+Class 21 ******************* Password_hashing
+
+
+<?php
+    $password = "password";
+
+
+    $hash = password_hash($password, PASSWORD_DEFAULT);
+    
+    echo $hash;
+
+?>
+
+
+
+******************
+
+<?php
+    $password = "password";
+
+
+    $hash = password_hash($password, PASSWORD_DEFAULT);
+
+    if (password_verify("password", $hash)) {
+        echo "Password is valid!";
+    }
+    else {
+        echo "Invalid password.";
+    }
+
+?>
 
 
 
 
 
+Class 22   *********************** Connection of Database
+
+
+<?php
+  
+    $db_server = "localhost";
+    $db_user = "root";
+    $db_password = "";
+    $db_name = "businessdb";
+    $conn = "";
+
+    try {
+        $conn = mysqli_connect($db_server, $db_user, $db_password, $db_name);
+    } catch (mysqli_sql_exception) {
+        echo "Could not connect to database.";
+    }
+    if($conn) {
+        echo "Connected to database.";
+    }
+  
+?>
 
 
 
+Class 23  **************************  Register
+
+
+<?php
+
+    include "database.php";
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="<?php htmlspecialchars ($_SERVER['PHP_SELF']); ?>" method="post">
+        <h2>Welcome to facebook</h2>
+        username: <br>
+        <input type="text" name="user"><br>
+        password: <br>
+        <input type="password" name="password"><br>
+        <input type="submit" name="submit" value="register">
+    </form>
+</body>
+</html>
+
+<?php
+
+
+    if($_SERVER["REQUEST_METHOD"] == "POST") {
+
+        $user =filter_input(INPUT_POST, "user", FILTER_SANITIZE_SPECIAL_CHARS);
+        $password =filter_input(INPUT_POST, "password", FILTER_SANITIZE_SPECIAL_CHARS);
+
+      if(empty($user)){
+        echo "username is required <br>";
+      }
+      else if(empty($password)){
+        echo "password is required <br>";
+      }
+      else{
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $sql = "INSERT INTO users (user, password) VALUES ('$user', '$hash')";
+        mysqli_query($conn, $sql);
+        echo "Registration successful <br>";
+      }
+
+    }
+    
+   mysqli_close($conn);
+ 
+?>
+
+
+************************updated
 
 
 
+<?php
+include "database.php";
+?>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+</head>
+<body>
+    <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="post">
+        <h2>Welcome to the Registration Page</h2>
+        Username: <br>
+        <input type="text" name="user"><br>
+        Password: <br>
+        <input type="password" name="password"><br>
+        <input type="submit" name="submit" value="Register">
+    </form>
 
+    <hr>
 
+    <h3>Registered Users</h3>
+    <table border="4">
+        <tr>
+            <th>ID</th>
+            <th>UserName</th>
+            <th>Password (Hashed)</th>
+        </tr>
 
+        <?php
+        if ($_SERVER["REQUEST_METHOD"] == "POST") {
+            $user = filter_input(INPUT_POST, "user", FILTER_SANITIZE_SPECIAL_CHARS);
+            $password = filter_input(INPUT_POST, "password", FILTER_SANITIZE_SPECIAL_CHARS);
 
+            if (empty($user)) {
+                echo "Username is required <br>";
+            } elseif (empty($password)) {
+                echo "Password is required <br>";
+            } else {
+             
+                $hash = password_hash($password, PASSWORD_DEFAULT);
 
+                $stmt = $conn->prepare("INSERT INTO users (user, password) VALUES (?, ?)");
+                if ($stmt) {
+                    $stmt->bind_param("ss", $user, $hash);
+                    if ($stmt->execute()) {
+                        echo "Registration successful <br>";
+                    } else {
+                        echo "Error: " . $stmt->error;
+                    }
+                    $stmt->close();
+                } else {
+                    echo "SQL Error: " . $conn->error;
+                }
+            }
+        }
 
+        $sql = "SELECT id, user, password FROM users";
+        $result = $conn->query($sql);
 
+        if ($result->num_rows > 0) {
+            while ($row = $result->fetch_assoc()) {
+                echo "<tr>
+                        <td>{$row['id']}</td>
+                        <td>{$row['user']}</td>
+                        <td>{$row['password']}</td>
+                    </tr>";
+            }
+        } else {
+            echo "<tr><td colspan='3'>No users registered</td></tr>";
+        }
 
+        $conn->close();
+        ?>
 
+    </table>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+</body>
+</html>
 
 
 
